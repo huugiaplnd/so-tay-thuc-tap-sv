@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Sổ tay Thực tập Salon</title>
+<meta name="claude:search" content="Sổ tay thực tập salon 14 ngày (N1–N14). Có tổng quan hành trình và cách học, 6 video bài học, lộ trình từ N1 đến N14, việc học combo dịch vụ và nghiệm thu bằng video test để tạo mã làm việc, danh sách đánh dấu mốc đã hoàn thành, việc được và không được làm, bảng tuân thủ gồm điều cấm và lỗi, một ngày thực tập mẫu, giao tiếp chân thành, việc nên và không nên với khách, đồng nghiệp, quản lý, văn hoá, điều kiện nhận giấy xác nhận thực tập và phần riêng cho Quản lý salon.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday handbook, calm and direct, for students on their first job
+   IDEA a pocket staff handbook: a navy cover with the route of the programme printed on it
+   PICTURE the route itself, stations from day one to the finish, drawn large on the cover band
+   COLOUR navy #203965 cover, white pages, coral #e5533d only for "không" and the current stop
+   TYPE Be Vietnam Pro 800 for titles, 400 for text
+   LAYOUT laptop: cover band with title then full-width route; phone: title, vertical route, then tabs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#4a5468,#a9b3c6);--navy:#203965;--card:light-dark(#f3f5f9,#18223a);--line:light-dark(#dbe0ea,#2a3654);--coral:light-dark(#c8402b,#ff8a73);--ok:light-dark(#203965,#9db8ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.cover{background:var(--navy);color:#fff}
+.cover h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.cover .sub{margin:0 0 14px;color:#c9d5ef;font-weight:600}
+.cover .lead{max-width:62ch;margin:0;color:#eef2fb}
+.route{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:#5b76ad;border-radius:2px}
+.route li{position:relative;padding:40px 10px 0 0}
+.route li::before{content:"";position:absolute;top:4px;left:0;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid #8fa8dc}
+.route li:first-child::before{border-color:#ff8a73}
+.route li:last-child::before{background:#ff8a73;border-color:#fff}
+.route b{display:block;font-size:18px;font-weight:800;color:#fff}
+.route span{display:block;font-size:14px;color:#d6dff2;line-height:1.4}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav.tabs .wrap{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs a{padding:14px 16px;min-height:48px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--coral)}
+nav.tabs a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.jump a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--ink);text-decoration:none}
+h2{font-size:26px;line-height:1.15;margin:36px 0 12px;letter-spacing:-.01em}
+h2:first-child{margin-top:8px}
+h3{font-size:18px;margin:22px 0 10px}
+h4{margin:0 0 6px;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.yes,.no{background:var(--card);border-radius:10px;padding:16px 18px;border-top:4px solid var(--ok)}
+.no{border-top-color:var(--coral)}
+.yes h4{color:var(--ok)}.no h4{color:var(--coral)}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.dress{margin:12px 0 0;color:var(--mute)}
+.day{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.day li{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{background:var(--card);border-radius:10px;padding:16px 18px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.vset{margin:26px 0 4px;font-size:20px}
+.test{display:flex;gap:22px;align-items:center;margin:26px 0 8px;padding:18px 20px;border:2px solid var(--navy);border-radius:14px;background:var(--card)}
+.test img{flex:none;background:#fff;border-radius:8px;padding:4px}
+.test h3{margin:0 0 6px;font-size:20px}.test p{margin:0 0 8px}
+.tbtn{display:inline-block;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:10px}
+@media(max-width:640px){.test{flex-direction:column;text-align:center}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.whyc{background:var(--card);border-radius:12px;padding:16px 18px;border-left:5px solid var(--coral)}
+.whyc h3{margin:0 0 4px;font-size:17px}.whyc p{margin:0;color:var(--mute)}
+.intro{margin:0 0 12px;max-width:75ch}
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.phases li{position:relative;margin:0;background:var(--card);border-radius:12px;padding:14px 16px 16px;border-top:5px solid var(--navy)}
+.phases li:last-child{border-top-color:var(--coral)}
+.phases .nb{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:14px;border-radius:14px;padding:2px 10px}
+.phases li:last-child .nb{background:var(--coral)}
+.phases h3{margin:8px 0 4px;font-size:17px}.phases p{margin:4px 0;font-size:15px}
+.phases .done{color:var(--mute);font-size:14px}
+.learn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lc{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.lc .lk{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800}
+.lc h3{margin:8px 0 4px;font-size:17px}.lc p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.phases{grid-template-columns:1fr}.learn{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:1fr}}
+@media(max-width:520px){.learn{grid-template-columns:1fr}}
+.vcard{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.vcard video{width:100%;aspect-ratio:9/16;background:#0d1b33;display:block}
+.vmeta{padding:12px 16px 16px}.vmeta h3{margin:0 0 4px;font-size:17px}.vmeta p{margin:4px 0}
+.vdur{color:var(--mute);font-size:14px}.seen{color:var(--ok);font-weight:600}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+.box ol{margin:0;padding-left:20px}.box li b{display:block}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:var(--navy);color:#fff;font-weight:600;padding:9px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.nw{white-space:nowrap}
+.note{color:var(--mute);font-size:14px;margin:6px 0 12px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+details p{margin:0 0 12px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+.view[hidden]{display:none}
+.ttgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tt{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tt h3{margin:0 0 10px}
+.tt h4{margin:12px 0 6px;font-size:15px}.tt h4.ok{color:var(--ok)}.tt h4.bad{color:var(--coral)}
+.nolist{list-style:none;padding:0}.nolist li{display:flex;gap:10px;align-items:flex-start}
+.tg{font-style:normal;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;flex:none;margin-top:2px;min-width:52px;text-align:center}
+.tg.c{background:var(--coral);color:#fff}
+.tg.l{border:1.5px solid #d98a1e;color:light-dark(#9a5b05,#f0b55c)}
+.tg.n{border:1.5px solid var(--mute);color:var(--mute)}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--navy);flex:none}
+.check b{display:block}.check span{color:var(--mute)}.check b{color:var(--ink)}
+.check input:checked+span{opacity:.6}
+.prog{font-weight:600;margin:0 0 10px}
+.steps4{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps4 li{background:var(--card);border-radius:10px;padding:14px;margin:0;counter-increment:s}
+.steps4 b{display:block;font-size:17px}.steps4 b::before{content:counter(s) ". ";color:var(--coral)}
+.steps4 span{color:var(--mute);font-size:15px}
+@media(max-width:760px){
+ .route{grid-template-columns:1fr;margin-top:22px}
+ .route::before{left:11px;right:auto;top:6px;bottom:6px;width:4px;height:auto}
+ .route li{padding:0 0 16px 44px}
+ .route li::before{top:2px}
+ .two,.grid3,.check,.ttgrid{grid-template-columns:1fr}
+ .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .day li{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+</style></head><body>
+<header class="cover band"><div class="wrap">
+<h1>Sổ tay Thực tập Salon</h1><p class="sub">14 ngày trải nghiệm vận hành salon 30Shine (N1–N14) · Salon miền Bắc</p><p class="lead">Sổ tay này giúp bạn biết rõ trong 14 ngày cần học gì, làm gì để có kỳ thực tập trọn vẹn và tự tin bước vào nghề; giúp khách hàng luôn được đón tiếp chu đáo trong không gian sạch, gọn; và giúp salon có thêm người hỗ trợ đúng việc, đúng chuẩn.</p>
+<ol class="route"><li><b>N1</b><span>Buổi tập trung, bài kiểm tra, nhận salon</span></li><li><b>N2–N5</b><span>Làm việc tại salon, ghi nhật ký</span></li><li><b>N6–N7</b><span>Online 1: trách nhiệm, tuân thủ</span></li><li><b>N8–N11</b><span>Gửi video test từng quy trình</span></li><li><b>N12–N13</b><span>Online 2, đăng ký làm việc</span></li><li><b>N14</b><span>Nhận giấy xác nhận thực tập</span></li></ol>
+</div></header>
+<nav class="tabs" aria-label="Chọn người đọc"><div class="wrap"><a href="#sv" data-r="sv">Sinh viên</a><a href="#video" data-r="video">Video bài học</a><a href="#sm" data-r="sm">Quản lý salon</a></div></nav>
+<main>
+<section class="view" id="v-sv"><div class="band"><div class="wrap">
+<h2 id="tongquan">Bắt đầu từ đây</h2><div class="why"><div class="whyc"><h3>Cho bạn</h3><p>Trải nghiệm môi trường dịch vụ chuyên nghiệp, học quy trình thật, nhận giấy xác nhận thực tập và cơ hội làm việc.</p></div><div class="whyc"><h3>Cho khách hàng</h3><p>Được chào đón, mời nước, ngồi chờ trong không gian sạch, gọn, có người quan tâm.</p></div><div class="whyc"><h3>Cho salon</h3><p>Thêm người hỗ trợ việc vận hành lúc đông khách, đúng việc, đúng chuẩn.</p></div></div><h3>Hành trình của bạn</h3><p class="intro">Trong 14 ngày, bạn hỗ trợ salon các việc vận hành, không trực tiếp phục vụ khách các dịch vụ. Hoàn thành đúng, đủ điều kiện để nhận giấy xác nhận thực tập, và nếu yêu thích môi trường này, hãy đăng ký làm việc tại 30Shine.</p><ol class="phases" style="--n:4"><li><span class="nb">N1</span><h3>Bắt đầu</h3><p>Học buổi tập trung, làm bài kiểm tra kỹ năng, nhận salon.</p><p class="done"><b>Xong khi:</b> Đạt bài kiểm tra từ 12/15</p></li><li><span class="nb">N2–N7</span><h3>Làm quen salon</h3><p>Làm việc vận hành, học quy trình qua tài liệu, video mẫu, thực hành trên đầu nhân sự. Học Online 1 (N6–N7).</p><p class="done"><b>Xong khi:</b> Làm đúng việc được giao, nhật ký đủ xác nhận</p></li><li><span class="nb">N8–N13</span><h3>Thực hành và nghiệm thu</h3><p>Gửi video test từng quy trình (N8–N11). Học Online 2 (N12–N13), đăng ký làm việc nếu muốn.</p><p class="done"><b>Xong khi:</b> Gửi đủ video test, tham dự đủ 2 buổi online</p></li><li><span class="nb">N14</span><h3>Hoàn thành</h3><p>Nhận kết quả nghiệm thu, nộp nhật ký, nhận giấy xác nhận thực tập.</p><p class="done"><b>Xong khi:</b> Nhật ký đủ 100% số ngày có xác nhận</p></li></ol><p class="note">N1 là ngày đầu tiên thực tập, N14 là ngày cuối cùng.</p><h3>Bạn học bằng cách nào</h3><div class="learn"><div class="lc"><span class="lk">1</span><h3>Học trực tiếp</h3><p>1 buổi tập trung khoảng 3 giờ vào N1, trước khi xuống salon.</p></div><div class="lc"><span class="lk">2</span><h3>Xem video</h3><p>6 video ngắn, khoảng 15 phút, trong tab Video bài học, cùng video mẫu quy trình của Team Đào tạo Chuyên môn.</p></div><div class="lc"><span class="lk">3</span><h3>Học online</h3><p>2 buổi, mỗi buổi 60 phút, ở N6–N7 và N12–N13, ngoài giờ ca.</p></div><div class="lc"><span class="lk">4</span><h3>Học tại salon</h3><p>Quản lý salon giao việc, nhận xét mỗi ngày. Thực hành trên đầu nhân sự lúc vắng khách, ghi nhật ký mỗi ngày.</p></div></div>
+<div class="jump"><a href="#tongquan">Bắt đầu từ đây</a><a href="#lotrinh">Lộ trình của tôi</a><a href="#lam">Được làm gì</a><a href="#tuanthu">Tuân thủ</a><a href="#nen">Ứng xử</a><a href="#chanthanh">Giao tiếp chân thành</a><a href="#vanhoa">Văn hoá</a><a href="#cauchao">Câu nói mẫu</a><a href="#dat">Tiêu chuẩn đạt</a><a href="#hoi">Hỏi đáp</a></div>
+<h2 id="lotrinh">Lộ trình của tôi</h2>
+<p class="note">Đối chiếu lộ trình, đánh dấu mốc bạn đã hoàn thành. Dấu tích chỉ lưu trên máy của bạn, kết quả chính thức vẫn là điểm danh và kết quả nghiệm thu.</p>
+<p class="prog" id="prog" aria-live="polite"></p>
+<ol class="check"><li><label><input type="checkbox" id="mb0" data-i="0"><span><b>N1</b>Xem 6 video trong tab Video bài học</span></label></li><li><label><input type="checkbox" id="mb1" data-i="1"><span><b>N1</b>Học buổi tập trung, đạt bài kiểm tra kỹ năng từ 12/15, nhận salon</span></label></li><li><label><input type="checkbox" id="mb2" data-i="2"><span><b>N2–N7</b>Học quy trình, thực hành trên đầu nhân sự cửa hàng</span></label></li><li><label><input type="checkbox" id="mb3" data-i="3"><span><b>N6–N7</b>Tham dự Online 1: trách nhiệm, tuân thủ, giải đáp vướng mắc</span></label></li><li><label><input type="checkbox" id="mb4" data-i="4"><span><b>N8–N11</b>Gửi video test từng quy trình</span></label></li><li><label><input type="checkbox" id="mb5" data-i="5"><span><b>N12–N13</b>Tham dự Online 2, đăng ký làm việc nếu muốn</span></label></li><li><label><input type="checkbox" id="mb6" data-i="6"><span><b>Mỗi ngày</b>Nhật ký có xác nhận của Quản lý salon</span></label></li><li><label><input type="checkbox" id="mb7" data-i="7"><span><b>N14</b>Nhận kết quả nghiệm thu và giấy xác nhận thực tập</span></label></li></ol>
+<h2 id="lam">Bạn được làm gì</h2>
+<div class="two"><div class="yes"><h4>Được làm</h4><ul><li>Học các dịch vụ, các bước của combo dịch vụ từ Combo 3 trở xuống: nắm quy trình qua tài liệu, video mẫu và thực hành đủ trên đầu nhân sự cửa hàng (không phục vụ trên khách)</li><li>Quay video test từng quy trình để Team Đào tạo Chuyên môn thẩm định. Đạt thì Quản lý salon trao đổi với Tuyển dụng để tạo mã làm việc</li><li><b>Thực hiện, làm đúng các công việc vận hành salon:</b><ul><li>Mở cửa, chuẩn bị đầu ca cùng Quản lý salon, Supporter</li><li>Chào khách, rót nước mời khách</li><li>Dọn dẹp, quét tóc, gấp và giặt khăn, giữ khu vực gọn sạch</li><li>Hỗ trợ xả hoá chất khi có Skinner/Stylist hướng dẫn và đứng cạnh</li><li>Tập gội trên đồng nghiệp nếu Quản lý salon bố trí (không trên khách)</li><li>Hỗ trợ đóng ca, ghi nhật ký cuối ngày</li></ul></li></ul></div><div class="no"><h4>Không được làm</h4><ul><li>Phục vụ khách các dịch vụ: gội, massage, chăm sóc da, lấy ráy tai, hoá chất</li><li>Tự ý xử lý hoá chất khi không có người hướng dẫn</li><li>Tư vấn, bán sản phẩm, thu tiền</li><li>Chụp ảnh, quay video khách, đăng mạng xã hội khi chưa được phép</li><li>Mặc đồng phục trường khi đến salon</li></ul></div></div>
+<p class="dress"><b>Trang phục:</b> Sơ mi trắng, chân váy đen, tóc gọn, giày kín mũi. Không mặc đồng phục trường.</p>
+<h3>Một ngày thực tập</h3><ol class="day"><li><b>Đầu ca</b><span>Có mặt trước giờ mở cửa 15 phút. Kiểm tra trang phục. Chuẩn bị khu chờ, khăn, nước.</span></li><li><b>Trong ca</b><span>Chào và mời nước khách. Dọn khu vực sau mỗi lượt khách. Hỗ trợ xả hoá chất khi được gọi và có người đứng cạnh.</span></li><li><b>Lúc đông khách</b><span>Giữ khu vực sạch, khăn sẵn, nước sẵn. Không làm phiền Quản lý salon, ghi câu hỏi lại.</span></li><li><b>Cuối ca</b><span>Thu dọn theo hướng dẫn. Ghi nhật ký, nhờ Quản lý salon xác nhận rồi mới về.</span></li></ol>
+<h2 id="tuanthu">Tuân thủ: phải làm và không được làm</h2>
+<p class="note">Đây là những điều bạn cần tuân thủ trong 14 ngày thực tập, để khách luôn được đón tiếp chu đáo, an toàn và bạn được ghi nhận đúng. Mỗi việc có nhãn mức độ: Cấm là vi phạm nghiêm trọng, Lỗi là vi phạm thông thường, Lỗi ◎ là lần đầu chỉ nhắc nhở, Nội quy là quy định của salon. Quản lý salon ghi vi phạm vào nhật ký thực tập.</p>
+<div class="ttgrid"><div class="tt"><h3>Phục vụ khách</h3><h4 class="ok">Phải làm</h4><ul><li>Chào mọi khách trong vùng 3 mét: chào miệng, gật đầu hoặc tươi cười</li><li>Đã biết tên khách thì bắt buộc gọi tên khi chào (&quot;Em chào anh Nam ạ&quot;); khách đi ngang, chưa biết tên thì chào chung</li><li>Mời nước khi khách đang chờ, đưa cốc bằng 2 tay</li><li>Khi được phân công đứng cửa: mở cửa chào khách đến và khách về</li><li>Khách hỏi về dịch vụ, giá: lễ phép mời Lễ tân hoặc Quản lý salon</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg c">Cấm</i><span>Ngó lơ khách trong vùng 3 mét</span></li><li><i class="tg c">Cấm</i><span>Phân biệt, đùn đẩy, tỏ thái độ với khách</span></li><li><i class="tg c">Cấm</i><span>Làm việc riêng, nói chuyện riêng, dùng điện thoại, ngủ gật, trang điểm khi có khách</span></li><li><i class="tg l">Lỗi</i><span>Tự tư vấn, báo giá, chèo kéo khách</span></li><li><i class="tg l">Lỗi ◎</i><span>Không mời nước khi khách đang chờ</span></li><li><i class="tg l">Lỗi ◎</i><span>Đưa cốc nước cho khách bằng 1 tay</span></li></ul></div><div class="tt"><h3>Phạm vi việc</h3><h4 class="ok">Phải làm</h4><ul><li>Chỉ làm việc trong danh sách &quot;Được làm&quot;</li><li>Hỗ trợ xả hoá chất chỉ khi có người hướng dẫn đứng cạnh</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg l">Lỗi</i><span>Tự phục vụ khách các dịch vụ khi chưa được xác nhận năng lực</span></li><li><i class="tg l">Lỗi</i><span>Tự xử lý hoá chất khi không có người hướng dẫn</span></li></ul></div><div class="tt"><h3>Trang phục, diện mạo</h3><h4 class="ok">Phải làm</h4><ul><li>Sơ mi trắng, chân váy đen, giày kín mũi</li><li>Tóc buộc gọn, không đeo trang sức to</li><li>Giữ vệ sinh cá nhân, không có mùi</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg l">Lỗi</i><span>Có mùi cơ thể, mùi thuốc lá, nước hoa quá đậm</span></li><li><i class="tg l">Lỗi ◎</i><span>Mặc sai trang phục quy định, mặc đồng phục trường</span></li><li><i class="tg l">Lỗi ◎</i><span>Tóc, trang sức không gọn gàng</span></li></ul></div><div class="tt"><h3>Giờ giấc</h3><h4 class="ok">Phải làm</h4><ul><li>Đi đủ các ngày đã chốt, có mặt trước giờ mở cửa 15 phút</li><li>Cần nghỉ: báo Quản lý salon trước giờ vào ca</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg c">Cấm</i><span>Nhờ người khác điểm danh, tự ký thay Quản lý salon trên nhật ký</span></li><li><i class="tg l">Lỗi</i><span>Vắng ngày đã chốt mà không báo</span></li><li><i class="tg l">Lỗi</i><span>Rời salon từ 20 phút mà không báo Quản lý salon</span></li></ul></div><div class="tt"><h3>Vệ sinh, 5S, an toàn</h3><h4 class="ok">Phải làm</h4><ul><li>Dọn khu vực sau mỗi lượt khách, quét tóc trong 2–3 phút sau khi khách rời ghế</li><li>Khăn cho khách phải sạch, khô, thơm. Khăn ẩm đem giặt, phơi, sấy đúng quy trình</li><li>Làm theo checklist mở cửa, đóng cửa khi Quản lý salon giao</li><li>Thấy sàn trơn, dây điện hở, vật sắc nhọn thì báo Quản lý salon ngay</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg l">Lỗi</i><span>Để khăn ẩm, khăn hôi lẫn với khăn sạch</span></li><li><i class="tg l">Lỗi ◎</i><span>Xong việc không dọn khu vực ngay mà đã nghỉ, đi ăn, ra về</span></li></ul></div><div class="tt"><h3>Tài sản, vật tư</h3><h4 class="ok">Phải làm</h4><ul><li>Dùng dụng cụ đúng cách, báo ngay khi làm hỏng, làm mất</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg c">Cấm</i><span>Lấy vật tư, sản phẩm, đồ khách gửi của salon về dùng</span></li><li><i class="tg c">Cấm</i><span>Dùng tài sản salon cho việc riêng, mang ra ngoài khi chưa xin phép</span></li><li><i class="tg c">Cấm</i><span>Chiếm đoạt, phá hoại tài sản salon</span></li><li><i class="tg l">Lỗi</i><span>Làm hỏng, làm mất dụng cụ mà không báo</span></li></ul></div><div class="tt"><h3>An toàn, phòng chống cháy nổ</h3><h4 class="ok">Phải làm</h4><ul><li>Ngày đầu: biết vị trí bình chữa cháy, lối thoát hiểm</li><li>Tắt, rút điện thiết bị khi không dùng và cuối ca theo hướng dẫn</li><li>Khi có cháy: hô báo, đưa khách ra theo lối thoát hiểm, gọi 114, báo Quản lý salon</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg n">Nội quy</i><span>Hút thuốc, dùng lửa trong salon</span></li><li><i class="tg n">Nội quy</i><span>Để đồ chắn lối thoát hiểm, che bình chữa cháy</span></li><li><i class="tg n">Nội quy</i><span>Tự sửa thiết bị điện</span></li></ul></div><div class="tt"><h3>Tiền và đánh giá của khách</h3><h4 class="ok">Phải làm</h4><ul><li>Khách thanh toán: mời khách qua Lễ tân</li><li>Đánh giá chất lượng dịch vụ do khách tự bấm</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg c">Cấm</i><span>Nhận tiền của khách</span></li><li><i class="tg c">Cấm</i><span>Đưa tài khoản cá nhân cho khách chuyển khoản</span></li><li><i class="tg c">Cấm</i><span>Bấm đánh giá thay khách, nài ép khách đánh giá cao</span></li><li><i class="tg c">Cấm</i><span>Dùng tài khoản, thiết bị nội bộ của người khác</span></li></ul></div><div class="tt"><h3>Thông tin, uy tín, mạng xã hội</h3><h4 class="ok">Phải làm</h4><ul><li>Bức xúc trong thời gian thực tập: báo Quản lý salon hoặc Team Đào tạo Kỹ năng</li></ul><h4 class="bad">Không được</h4><ul class="nolist"><li><i class="tg c">Cấm</i><span>Chụp, lưu, chia sẻ thông tin, hình ảnh khách hàng</span></li><li><i class="tg c">Cấm</i><span>Tự liên hệ riêng với khách ngoài công việc</span></li><li><i class="tg c">Cấm</i><span>Đăng nội dung xúc phạm khách, bịa đặt sai sự thật về công ty</span></li><li><i class="tg c">Cấm</i><span>Đăng, bình luận công khai về mâu thuẫn nội bộ, phàn nàn về salon</span></li><li><i class="tg n">Nội quy</i><span>Lôi kéo khách hàng, nhân sự của 30Shine sang cơ sở, dịch vụ bên ngoài</span></li></ul></div></div>
+<h2 id="nen">Ứng xử: nên và không nên</h2>
+<div class="pair"><h3>Với khách hàng</h3><div class="two"><div class="yes"><h4>Nên</h4><ul><li>Chào mọi khách trong vòng 3 mét, kèm cúi đầu và mỉm cười</li><li>Đã biết tên khách thì gọi tên khi chào: &quot;Em chào anh Nam ạ&quot;</li><li>Xưng &quot;em&quot;, gọi khách &quot;anh&quot;, nói nhỏ nhẹ, rõ ràng</li><li>Xin lỗi ngay khi có sơ suất rồi báo Quản lý salon</li><li>Tiễn khách bằng lời cảm ơn khi khách ra về</li></ul></div><div class="no"><h4>Không nên</h4><ul><li>Dùng điện thoại, nói chuyện riêng khi có khách</li><li>Bình luận về ngoại hình, tóc, da của khách</li><li>Tranh cãi với khách, kể cả khi khách sai</li><li>Ngó lơ, đối xử khác nhau giữa các khách</li></ul></div></div></div><div class="pair"><h3>Với đồng nghiệp</h3><div class="two"><div class="yes"><h4>Nên</h4><ul><li>Chủ động hỏi &quot;em giúp gì được ạ?&quot; khi rảnh tay</li><li>Hỏi khi chưa rõ và ghi lại để không hỏi lại lần hai</li><li>Cảm ơn khi được hướng dẫn</li><li>Góp ý trực tiếp, nhẹ nhàng, không trước mặt khách</li></ul></div><div class="no"><h4>Không nên</h4><ul><li>Nói xấu đồng nghiệp sau lưng</li><li>Đùn đẩy &quot;không phải việc của em&quot;</li><li>Bỏ dở việc đang làm khi chưa bàn giao</li><li>So bì việc nặng – nhẹ, nhiều – ít</li></ul></div></div></div><div class="pair"><h3>Với quản lý</h3><div class="two"><div class="yes"><h4>Nên</h4><ul><li>Báo Quản lý salon khi bắt đầu và kết thúc ca</li><li>Báo trước ít nhất 1 ngày khi cần nghỉ; ốm đột xuất thì báo trước giờ vào ca</li><li>Nói thật, nhận lỗi khi có sự cố</li><li>Đưa vướng mắc đúng kênh: Quản lý salon hoặc buổi online</li><li>Nhờ Quản lý salon xác nhận nhật ký trước khi về mỗi ngày</li><li>Lúc đông khách thì ghi câu hỏi lại, hỏi cuối ca hoặc mang lên buổi online</li></ul></div><div class="no"><h4>Không nên</h4><ul><li>Tự ý đổi ca, rời salon khi chưa xin phép</li><li>Giấu lỗi, giấu sự cố với khách</li><li>Than phiền về salon, khách hàng trên mạng xã hội</li><li>Bỏ buổi online không báo trước</li></ul></div></div></div>
+<h2 id="chanthanh">Giao tiếp chân thành với đồng nghiệp, quản lý</h2>
+<p class="note">Khi có va chạm, có 3 cách phản ứng. Chọn cách thứ ba. Xem thêm 3 video Giao tiếp chân thành trong tab <a href="#video">Video bài học</a>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Cách</th><th>Biểu hiện</th><th>Hậu quả</th></tr></thead><tbody><tr><td><b>Chạy</b></td><td>Im lặng, né, tự làm thay, giả vờ không có chuyện gì.</td><td>Vấn đề còn nguyên, ấm ức tích tụ rồi bùng nổ.</td></tr><tr><td><b>Chiến</b></td><td>Đổ lỗi, lớn tiếng, cãi lại, nhất là trước mặt khách.</td><td>Quan hệ tổn hại, chuyện nhỏ thành chuyện lớn.</td></tr><tr><td><b>Giao tiếp chân thành</b></td><td>Nói thẳng, trung thực, không gây hấn, theo 4 bước.</td><td>Việc được giải quyết khi còn nhỏ.</td></tr></tbody></table></div>
+<h3>4 bước, gộp trong 1–2 câu</h3>
+<ol class="steps4"><li><b>Quan sát</b><span>Nói đúng sự việc, không đánh giá, không đổ lỗi.</span></li><li><b>Cảm xúc</b><span>Gọi tên cảm xúc thật của mình.</span></li><li><b>Nhu cầu</b><span>Mình cần gì, người kia cần gì.</span></li><li><b>Đề nghị</b><span>Một việc cụ thể, làm được ngay.</span></li></ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Tình huống</th><th>Nói sai</th><th>Nói đúng</th></tr></thead><tbody><tr><td><b>Đồng nghiệp đổ lỗi cho bạn trước mặt khách</b></td><td>&quot;Tự nhiên đổ hết lỗi cho tôi vậy, lần sau đừng nhờ tôi nữa.&quot;</td><td>&quot;Mình hơi bất ngờ khi bạn nói vậy trước mặt khách. Mình cần tụi mình nói rõ việc này. Sau ca mình ngồi 5 phút được không?&quot;</td></tr><tr><td><b>Đồng nghiệp nhiều lần để khăn bẩn lại cho bạn dọn</b></td><td>Im lặng, tự dọn thay suốt mấy ca.</td><td>&quot;Ba ca gần nhất khăn dùng xong chưa được bỏ vào giỏ. Mình hơi mệt vì dọn thêm. Mình cần chia việc công bằng. Từ ca sau tụi mình bỏ khăn vào giỏ ngay sau khi dùng nhé.&quot;</td></tr><tr><td><b>Bạn quên việc được giao, Quản lý salon hỏi lại</b></td><td>&quot;Tại chị không nhắc em.&quot;</td><td>&quot;Em quên bổ sung khăn lúc 3 giờ nên bạn Skinner phải chờ. Em thấy áy náy. Em cần nhớ đúng việc đầu giờ chiều. Từ mai em đặt nhắc lúc 2 giờ 45 và kiểm tra lại ạ.&quot;</td></tr></tbody></table></div>
+<div class="box" style="margin-top:14px"><h4>Báo Quản lý salon ngay khi</h4><ul><li>Mâu thuẫn lặp lại nhiều lần, hai bên không tự giải quyết được</li><li>Bị xúc phạm, đe dọa</li><li>Việc ảnh hưởng đến sức khỏe khách</li><li>Việc vượt quyền của bạn, ví dụ khách đòi hoàn tiền</li></ul></div>
+<h2 id="vanhoa">Văn hoá 30Shine</h2>
+<h3>5 giá trị cốt lõi</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Giá trị</th><th>Nên có</th><th>Không chấp nhận</th></tr></thead><tbody><tr><td><b>Chiến binh</b></td><td>Cam kết đến cùng, chịu trách nhiệm, không bỏ giữa chừng.</td><td>Đổ lỗi, làm cho xong, bỏ cuộc khi khó.</td></tr><tr><td><b>Can thiệp</b></td><td>Nhắc nhở đúng mực khi thấy sai, bảo vệ chuẩn chung.</td><td>Nể nang, im lặng, nói &quot;không phải việc của mình&quot;.</td></tr><tr><td><b>Đổi mới</b></td><td>Đề xuất cách làm tốt hơn, đón nhận thay đổi.</td><td>&quot;Trước giờ vẫn làm vậy&quot;, ngại thay đổi.</td></tr><tr><td><b>Ham học hỏi</b></td><td>Hỏi khi chưa rõ, học từ sai lầm, chia sẻ lại.</td><td>Tự ái khi được góp ý, giấu kiến thức.</td></tr><tr><td><b>Chân thành</b></td><td>Nói đúng sự thật, nhận lỗi, góp ý trực tiếp.</td><td>Giấu lỗi, nói sau lưng, đổ lỗi hoàn cảnh.</td></tr></tbody></table></div>
+<h3>4 lời hứa với nghề</h3>
+<p class="note">Mỗi lời hứa đọc theo cấu trúc VÌ – NÊN – KHÔNG. Các điều cấm khi phục vụ khách xem ở mục Tuân thủ.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Lời hứa</th><th>Vì</th><th>Nên</th><th>Không</th><th>Mỗi ngày ở salon, bạn hãy</th></tr></thead><tbody><tr><td><b>1. Khách như người thân, người bạn</b></td><td>Vì yêu nghề tóc</td><td>Chăm chút mọi khách như người thân, người bạn</td><td>Thờ ơ, phân biệt đối xử giữa các khách</td><td>Gọi tên khách đã biết tên. Mời nước bằng 2 tay. Thấy khách chờ lâu, khách cần gì thì báo Lễ tân hoặc Quản lý salon ngay.</td></tr><tr><td><b>2. Đặt tâm lên trên hết</b></td><td>Vì khách tin vào tay nghề của mình</td><td>Tư vấn và phục vụ điều tốt nhất cho khách</td><td>Làm chỉ vì tiền</td><td>Làm việc phụ cẩn thận như việc chính: khăn sạch, khô, thơm; ghế và khu chờ sạch trước khi khách ngồi.</td></tr><tr><td><b>3. Giỏi hơn mỗi ngày</b></td><td>Vì muốn giỏi nghề và sống được với nghề</td><td>Học hỏi để giỏi hơn mỗi ngày</td><td>Dậm chân tại chỗ</td><td>Mỗi ngày ghi 1 điều học được vào nhật ký. Lúc vắng khách thì tập các bước combo trên đầu nhân sự cửa hàng.</td></tr><tr><td><b>4. Chung tiệm – chung lợi ích</b></td><td>Vì làm trong một tiệm</td><td>Khách đến là khách chung của cả salon</td><td>Nói &quot;không phải việc của mình&quot;</td><td>Khách nào trong salon cũng là khách của mình: chào, mời nước, dọn chỗ, báo người phụ trách khi khách cần.</td></tr></tbody></table></div>
+<h2 id="cauchao">Câu nói mẫu</h2>
+<p class="note">Ai thấy khách trước thì chào trước, không phân biệt vị trí. Chào bằng cả lời nói và cử chỉ. <b>Đã biết tên khách thì bắt buộc gọi tên</b> khi chào, mời nước, tiễn khách. Chỉ chào chung với khách đi ngang hoặc chưa biết tên.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Lúc nào</th><th>Nói và làm</th></tr></thead><tbody><tr><td><b>Khách đã biết tên</b></td><td>&quot;Em chào anh Nam ạ!&quot; – bắt buộc gọi tên khi đã biết tên khách: khách quen, tên trên lịch hẹn, Lễ tân hoặc đồng nghiệp vừa báo tên.</td></tr><tr><td><b>Khách chưa biết tên, khách đi ngang</b></td><td>&quot;Em chào anh ạ!&quot; – cúi đầu, nhìn khách, mỉm cười, kể cả khi đang bận việc khác.</td></tr><tr><td><b>Mời nước</b></td><td>&quot;Mời anh Nam dùng nước ạ. Anh chờ em một chút nhé.&quot; – gọi tên nếu đã biết.</td></tr><tr><td><b>Có sơ suất</b></td><td>&quot;Dạ em xin lỗi anh ạ&quot; – rồi báo Quản lý salon ngay.</td></tr><tr><td><b>Khách ra về</b></td><td>&quot;Em cảm ơn anh Nam đã ủng hộ, hẹn gặp lại anh ạ!&quot; – gọi tên nếu đã biết.</td></tr></tbody></table></div>
+<h2 id="dat">Tiêu chuẩn đạt Cấp độ 1</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Tiêu chí</th><th>Cần đạt</th><th>Ai ghi nhận</th></tr></thead><tbody><tr><td><b>Kiến thức</b></td><td>Bài trắc nghiệm 15 câu cuối buổi tập trung, đạt từ 12/15. Chưa đạt thì làm lại trước buổi Online 1.</td><td>Team Đào tạo Kỹ năng</td></tr><tr><td><b>Hành vi tại salon</b></td><td>Chào khách đúng cách, 0 vi phạm mức Cấm, 0 phản ánh của khách về thái độ.</td><td>Quản lý salon ghi trên nhật ký</td></tr><tr><td><b>Tham dự</b></td><td>Đủ 1 buổi tập trung + 2 buổi online. Vắng có lý do thì xem bản ghi và nộp 3 điều rút ra.</td><td>Team Đào tạo Kỹ năng</td></tr><tr><td><b>Nhật ký</b></td><td>Đủ 100% số ngày có Quản lý salon xác nhận. Thiếu xác nhận thì chưa ký được giấy xác nhận thực tập.</td><td>Quản lý salon, Tuyển dụng</td></tr></tbody></table></div>
+<h2 id="hoi">Hỏi đáp</h2>
+<details><summary>Khi nào mình nhận giấy xác nhận thực tập?</summary><p>N14, khi bạn đạt bài kiểm tra, tham dự đủ các buổi và nhật ký đủ xác nhận của Quản lý salon.</p></details><details><summary>Quên nhờ Quản lý salon xác nhận nhật ký?</summary><p>Nhờ Quản lý salon xác nhận bổ sung ngay hôm sau. Đừng để dồn nhiều ngày.</p></details><details><summary>Khách nhờ gội đầu thì sao?</summary><p>Lễ phép mời khách chờ và báo ngay Skinner hoặc Quản lý salon. Bạn không phục vụ khách các dịch vụ.</p></details><details><summary>Nghiệm thu tay nghề thế nào?</summary><p>Bạn quay video test từng quy trình (gội, các gói chăm sóc từ Combo 3 trở xuống) trên đầu nhân sự cửa hàng, gửi trong N8–N11. Team Đào tạo Chuyên môn trả kết quả trong 3 ngày làm việc. Chưa đạt thì quay lại và gửi bổ sung 1 lần. Đạt thì Quản lý salon trao đổi với Tuyển dụng để tạo mã làm việc cho bạn.</p></details><details><summary>Nhật ký thực tập ghi gì?</summary><p>Mỗi ngày: việc đã làm, quy trình đã học và số lượt tập trên đầu nhân sự, điều học được, câu hỏi. Quản lý salon ghi nhận xét, điểm cần hoàn thiện và xác nhận. Cán bộ nhà trường ký khi đến kiểm tra. Không ghi tên, số điện thoại của khách.</p></details><details><summary>Muốn làm tiếp tại 30Shine?</summary><p>Điền phiếu đăng ký ở buổi Online 2. Tuyển dụng sẽ liên hệ giới thiệu vị trí phù hợp, gồm chương trình Thực tập Skinner (học nghề, lên mã, làm việc đến N90).</p></details><details><summary>Ốm, có việc gấp phải nghỉ?</summary><p>Báo Quản lý salon trước giờ vào ca. Ngày nghỉ được ghi trên nhật ký.</p></details><details><summary>Có vướng mắc thì hỏi ai?</summary><p>Việc ở salon: Quản lý salon. Lịch học, nhật ký, giấy xác nhận thực tập: Team Đào tạo Kỹ năng và Tuyển dụng trong nhóm chat của lứa.</p></details>
+</div></div></section>
+<section class="view" id="v-video"><div class="band"><div class="wrap">
+<h2>Video bài học</h2>
+<p class="note">Chỉ khoảng 15 phút cho 6 video, xem xong bạn sẽ hiểu vì sao khách hàng tin chọn 30Shine, ở đây mọi người làm việc cùng nhau thế nào, đôi bàn tay của bạn có thể đi xa đến đâu với nghề, và cách nói chuyện chân thành để làm việc ăn ý với đồng nghiệp. Bấm xem ngay để bước vào salon thật tự tin!</p>
+<h3 class="vset">Phần 1 · Hội nhập: Chúng ta là ai</h3><div class="vgrid"><article class="vcard"><video controls playsinline preload="none" poster="video/v1.jpg" data-v="v1"><source src="video/v1.mp4" type="video/mp4"></video><div class="vmeta"><h3>Chào mừng đến 30Shine</h3><p class="vdur">2:24 <span class="seen" data-v="v1" hidden>· Đã xem</span></p><p>Sứ mệnh, slogan &quot;Điểm tựa cho việc lớn&quot;, hành trình hơn 10 năm và 3 chặng hội nhập của bạn.</p></div></article><article class="vcard"><video controls playsinline preload="none" poster="video/v2.jpg" data-v="v2"><source src="video/v2.mp4" type="video/mp4"></video><div class="vmeta"><h3>Văn hoá và 5 giá trị cốt lõi</h3><p class="vdur">2:32 <span class="seen" data-v="v2" hidden>· Đã xem</span></p><p>Chiến binh, Can thiệp, Đổi mới, Ham học hỏi, Chân thành: nên có và không chấp nhận.</p></div></article><article class="vcard"><video controls playsinline preload="none" poster="video/v3.jpg" data-v="v3"><source src="video/v3.mp4" type="video/mp4"></video><div class="vmeta"><h3>Tâm làm nghề</h3><p class="vdur">2:09 <span class="seen" data-v="v3" hidden>· Đã xem</span></p><p>Chăm chút từng khách như người thân, người bạn. 3 lý do phải có tâm và 4 lời hứa với nghề.</p></div></article></div><h3 class="vset">Phần 2 · Giao tiếp chân thành</h3><div class="vgrid"><article class="vcard"><video controls playsinline preload="none" poster="video/g1.jpg" data-v="g1"><source src="video/g1.mp4" type="video/mp4"></video><div class="vmeta"><h3>Nhìn đúng · Quan sát không phán xét</h3><p class="vdur">2:55 <span class="seen" data-v="g1" hidden>· Đã xem</span></p><p>Nói đúng điều mắt thấy tai nghe, tách sự việc khỏi suy diễn, không vội đánh giá người khác.</p></div></article><article class="vcard"><video controls playsinline preload="none" poster="video/g2.jpg" data-v="g2"><source src="video/g2.mp4" type="video/mp4"></video><div class="vmeta"><h3>Hiểu đúng · Cảm xúc và nhu cầu</h3><p class="vdur">2:43 <span class="seen" data-v="g2" hidden>· Đã xem</span></p><p>Gọi tên cảm xúc thật và nhu cầu đằng sau, của mình và của người đối diện.</p></div></article><article class="vcard"><video controls playsinline preload="none" poster="video/g3.jpg" data-v="g3"><source src="video/g3.mp4" type="video/mp4"></video><div class="vmeta"><h3>Nói đúng · 4 bước giao tiếp chân thành</h3><p class="vdur">2:21 <span class="seen" data-v="g3" hidden>· Đã xem</span></p><p>Quan sát, Cảm xúc, Nhu cầu, Đề nghị. Không né tránh, không gây hấn, biết khi nào cần báo Quản lý salon.</p></div></article></div><div class="test"><img src="video/test_qr.png" alt="Mã QR bài kiểm tra hành trình hội nhập" width="170" height="170"><div><h3>Bài kiểm tra hành trình hội nhập</h3><p>Đây là bài kiểm tra hành trình hội nhập của bạn. Xem xong các video bên trên, hãy trả lời <b>20 câu trắc nghiệm</b> về 30Shine, 5 giá trị cốt lõi, tâm làm nghề và cách chào, đón, chuyển, tiễn khách. Bạn cần đúng <b>từ 16/20 câu</b> để đạt. Chưa đạt thì xem lại video và làm lại.</p><p>Quét mã QR bằng điện thoại, hoặc bấm nút bên dưới. Nhớ điền đúng họ tên, số điện thoại và trường.</p><a class="tbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSf7kIYm6_YBj3AaqBdFDlBvRzs6AcV9hDQUfgwwo5CjvUjM5g/viewform" target="_blank" rel="noopener">Làm bài kiểm tra</a></div></div>
+</div></div></section>
+
+<section class="view" id="v-sm"><div class="band"><div class="wrap">
+<h2>Việc của Quản lý salon</h2><ol class="day"><li><b>N1</b><span>Giới thiệu bạn với cả salon. Chỉ chỗ để đồ. Giao 1 người trong ca phụ trách nhóm sinh viên.</span></li><li><b>Giao việc</b><span>Chỉ giao việc trong cột &quot;Được làm&quot;. Hỗ trợ xả hoá chất chỉ khi có người đứng cạnh.</span></li><li><b>Tạo mã làm việc</b><span>Sinh viên đạt nghiệm thu: trao đổi với Tuyển dụng để cấp, tạo mã làm việc.</span></li><li><b>Cuối mỗi ngày</b><span>Xác nhận nhật ký. Ghi nhận xét và điểm cần hoàn thiện (1–2 dòng).</span></li><li><b>Học nghề</b><span>Bố trí nhân sự làm mẫu để sinh viên tập và quay video test từng quy trình trong N8–N11. Không cho tập trên khách.</span></li><li><b>Cuối lứa</b><span>Điền đánh giá từng bạn theo biểu mẫu của nhà trường, đánh dấu bạn nên mời làm việc, gửi Team Đào tạo Kỹ năng.</span></li><li><b>Báo ngay cho Giám đốc khu vực và Team Đào tạo Kỹ năng khi</b><span>Có phản ánh của khách. Sinh viên nghỉ không báo. Vi phạm mức Cấm. Có sự cố với hoá chất.</span></li></ol>
+<h2>Sinh viên được làm gì</h2>
+<div class="two"><div class="yes"><h4>Được làm</h4><ul><li>Học các dịch vụ, các bước của combo dịch vụ từ Combo 3 trở xuống: nắm quy trình qua tài liệu, video mẫu và thực hành đủ trên đầu nhân sự cửa hàng (không phục vụ trên khách)</li><li>Quay video test từng quy trình để Team Đào tạo Chuyên môn thẩm định. Đạt thì Quản lý salon trao đổi với Tuyển dụng để tạo mã làm việc</li><li><b>Thực hiện, làm đúng các công việc vận hành salon:</b><ul><li>Mở cửa, chuẩn bị đầu ca cùng Quản lý salon, Supporter</li><li>Chào khách, rót nước mời khách</li><li>Dọn dẹp, quét tóc, gấp và giặt khăn, giữ khu vực gọn sạch</li><li>Hỗ trợ xả hoá chất khi có Skinner/Stylist hướng dẫn và đứng cạnh</li><li>Tập gội trên đồng nghiệp nếu Quản lý salon bố trí (không trên khách)</li><li>Hỗ trợ đóng ca, ghi nhật ký cuối ngày</li></ul></li></ul></div><div class="no"><h4>Không được làm</h4><ul><li>Phục vụ khách các dịch vụ: gội, massage, chăm sóc da, lấy ráy tai, hoá chất</li><li>Tự ý xử lý hoá chất khi không có người hướng dẫn</li><li>Tư vấn, bán sản phẩm, thu tiền</li><li>Chụp ảnh, quay video khách, đăng mạng xã hội khi chưa được phép</li><li>Mặc đồng phục trường khi đến salon</li></ul></div></div>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap">Đào tạo kỹ năng - chuyên môn & Tuyển dụng</div></footer>
+<script>
+{
+const views=[...document.querySelectorAll('.view')];
+const tabs=[...document.querySelectorAll('nav.tabs a')];
+const roles=tabs.map(a=>a.dataset.r);
+const sections={};
+document.querySelectorAll('.view [id]').forEach(el=>{sections[el.id]=el.closest('.view').id.slice(2)});
+const show=()=>{
+  const h=location.hash.slice(1);
+  const r=roles.includes(h)?h:(sections[h]||'sv');
+  views.forEach(v=>v.hidden=v.id!=='v-'+r);
+  tabs.forEach(a=>{if(a.dataset.r===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(sections[h]){const el=document.getElementById(h);el&&el.scrollIntoView()}
+};
+addEventListener('hashchange',show);show();
+const vids=[...document.querySelectorAll('video[data-v]')];
+const VK='sotay-b-video-v1';
+let seen=[];try{seen=JSON.parse(localStorage.getItem(VK)||'[]')}catch(e){seen=[]}
+const mark=()=>document.querySelectorAll('.seen').forEach(s=>s.hidden=!seen.includes(s.dataset.v));
+vids.forEach(v=>{
+  v.addEventListener('play',()=>vids.forEach(o=>{if(o!==v)o.pause()}));
+  v.addEventListener('ended',()=>{if(!seen.includes(v.dataset.v)){seen.push(v.dataset.v);try{localStorage.setItem(VK,JSON.stringify(seen))}catch(e){}}mark()});
+});
+addEventListener('hashchange',()=>vids.forEach(v=>{if(v.closest('.view').hidden)v.pause()}));
+mark();
+const KEY='sotay-b-lotrinh-v2';
+const boxes=[...document.querySelectorAll('.check input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){saved=[]}
+const prog=document.getElementById('prog');
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;prog.textContent='Đã hoàn thành '+n+'/'+boxes.length+' mốc';};
+boxes.forEach(b=>{b.checked=saved.includes(+b.dataset.i);b.addEventListener('change',()=>{const v=boxes.filter(x=>x.checked).map(x=>+x.dataset.i);try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}upd();})});
+upd();
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+}
+</script>
+</body></html>
